@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meus Descartes - EcoConecta</title>
+    <title>Meus Descartes - Recicla+</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -28,12 +28,11 @@
         <div class="user-banner">
             <div>
                 <p>Olá, <strong id="nome-usuario">...</strong>!</p>
-                <small style="color: var(--text-muted);">Gerencie seus objetos para coleta</small>
+                <small style="color: var(--text-muted);">Gerencie seus descartes</small>
             </div>
             <button onclick="abrirModalNovoItem()" class="btn-novo-item">+ Descartar</button>
         </div>
 
-        <!-- Abas de Filtro (Ativas / Finalizadas) -->
         <div class="filtros">
             <button id="btn-tab-ativas" class="filtro-btn ativo"
                 onclick="filtrarStatusDescarte('ativas', this)">Ativas</button>
@@ -55,10 +54,32 @@
 
             <form id="form-item" onsubmit="salvarDescarte(event)">
                 <input type="hidden" id="item-id-edicao">
-                <input type="text" id="item-nome" placeholder="O que é? (Ex: Sofá 2 lugares, TV antiga)" required>
-                <input type="text" id="item-bairro" placeholder="Bairro para retirada"
-                    style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" required>
-                <input type="text" id="item-obs" placeholder="Observação (Ex: Precisa descer 1 lance de escada)">
+
+                <div>
+                    <input type="text" id="item-nome" maxlength="40"
+                        placeholder="O que é? (Ex: Sofá 2 lugares, TV antiga)" oninput="atualizarContadoresItem()"
+                        required>
+                    <small id="cont-item-nome"
+                        style="display: block; text-align: right; color: var(--text-muted); font-size: 0.75rem; margin-top: 4px;">0
+                        / 40 caracteres</small>
+                </div>
+
+                <div>
+                    <input type="text" id="item-bairro" maxlength="20" placeholder="Bairro para retirada"
+                        oninput="this.value = this.value.toUpperCase(); atualizarContadoresItem();" required>
+                    <small id="cont-item-bairro"
+                        style="display: block; text-align: right; color: var(--text-muted); font-size: 0.75rem; margin-top: 4px;">0
+                        / 20 caracteres</small>
+                </div>
+
+                <div>
+                    <textarea id="item-obs" rows="1" maxlength="255"
+                        placeholder="Observação (Ex: Precisa descer escadas)" oninput="atualizarContadoresItem()"
+                        style="overflow-y: hidden; min-height: 48px;"></textarea>
+                    <small id="cont-item-obs"
+                        style="display: block; text-align: right; color: var(--text-muted); font-size: 0.75rem; margin-top: 4px;">0
+                        / 255 caracteres</small>
+                </div>
 
                 <button type="submit" id="btn-salvar-item" class="btn-submit">Disponibilizar para Coleta</button>
             </form>
@@ -84,6 +105,14 @@
     <script src="github-db.js"></script>
     <script src="descartar.js"></script>
     <script src="feedback.js"></script>
+
+    <section class="feedbacks">
+    </section>
+
+    <section class="texto">
+        <p>2026 - Desenvolvido por Lenilson.</p>
+    </section>
+
 </body>
 
 </html>

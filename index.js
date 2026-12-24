@@ -7,11 +7,18 @@ var selectTipo = document.getElementById('select-tipo-cadastro');
 var formAcesso = document.getElementById('form-acesso');
 var formRecuperar = document.getElementById('form-recuperar');
 var nomeInput = document.getElementById('nome');
+var boxNome = document.getElementById('box-nome');
 var whatsappInput = document.getElementById('whatsapp');
 var camposSeguranca = document.getElementById('campos-seguranca');
 var perguntaInput = document.getElementById('pergunta-secreta');
 var respostaInput = document.getElementById('resposta-secreta');
 var btnAbrirRecuperar = document.getElementById('btn-abrir-recuperar');
+var boxRespostaSecreta = document.getElementById('box-resposta-secreta');
+
+var usuarioJaLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+if (usuarioJaLogado) {
+    redirecionarParaPainel(usuarioJaLogado);
+}
 
 function redirecionarParaPainel(usuario) {
     if (usuario.tipo === 'recolher') {
@@ -21,11 +28,6 @@ function redirecionarParaPainel(usuario) {
     }
 }
 
-var usuarioJaLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
-if (usuarioJaLogado) {
-    redirecionarParaPainel(usuarioJaLogado);
-}
-
 function abrirModal(acao) {
     formAcesso.reset();
     formRecuperar.reset();
@@ -33,6 +35,8 @@ function abrirModal(acao) {
     modal.classList.remove('hidden');
 
     if (acao === 'login') {
+        boxNome.classList.add('hidden');
+        nomeInput.required = false;
         modoAtual = 'login';
         titulo.innerText = 'Entrar na Conta';
         subtitulo.innerText = 'Acesse com seu WhatsApp e senha cadastrados.';
@@ -66,13 +70,15 @@ function aoSelecionarTipo(tipo) {
     }
 
     formAcesso.classList.remove('hidden');
-    nomeInput.classList.remove('hidden');
+    boxNome.classList.remove('hidden');
     nomeInput.required = true;
+    atualizarContadorNome();
 
     camposSeguranca.classList.remove('hidden');
     camposSeguranca.style.display = 'flex';
     perguntaInput.required = true;
-    respostaInput.required = true;
+    aoSelecionarPergunta(perguntaInput.value);
+    atualizarContadorResposta();
 
     if (tipo === 'descartar') {
         subtitulo.innerText = 'Preencha seus dados para anunciar objetos para descarte.';
@@ -175,12 +181,12 @@ async function processarAcesso(event) {
             return;
         }
 
-        var respostaHash = await gerarHash(respostaInput.value.trim().toLowerCase());
+        var respostaHash = await gerarHash(respostaInput.value.trim().toLowerCase().slice(0, 40));
 
         var novoUsuario = {
             id: Date.now(),
             tipo: modoAtual,
-            nome: nomeInput.value.trim(),
+            nome: nomeInput.value.trim().slice(0, 40),
             whatsapp: whatsappDigitado,
             senha: senhaHash,
             perguntaSecreta: perguntaInput.value,
@@ -266,7 +272,7 @@ async function buscarPerguntaSecreta() {
         alert('Erro ao buscar dados. Tente novamente.');
     } finally {
         btnBuscar.disabled = false;
-        btnBuscar.innerText = 'Buscar Pergunta Secreta';
+        btnBuscar.innerText = 'Avançar';
     }
 }
 
@@ -274,12 +280,11 @@ async function processarRecuperacao(event) {
     event.preventDefault();
 
     var telDigitado = document.getElementById('rec-whatsapp').value.replace(/\D/g, '');
-    var respostaDigitada = document.getElementById('rec-resposta').value.trim().toLowerCase();
+    var respostaDigitada = document.getElementById('rec-resposta').value.trim().toLowerCase().slice(0, 40);
     var novaSenha = document.getElementById('rec-nova-senha').value;
-
-    var senhaValida = /^[A-Za-z0-9]{8,}$/.test(novaSenha);
+    var senhaValida = /^[A-Za-z0-9]{8,40}$/.test(novaSenha);
     if (!senhaValida) {
-        alert('A nova senha deve ter no mínimo 8 caracteres e conter apenas letras e números (sem símbolos).');
+        alert('A nova senha deve ter entre 8 e 40 caracteres e conter apenas letras e números (sem símbolos).');
         return;
     }
     var btnSalvar = document.getElementById('btn-salvar-nova-senha');
@@ -359,6 +364,26 @@ async function carregarUltimosFeedbacks() {
     } catch (e) {
         console.error(e);
         containerEl.innerHTML = '<p class="erro" style="padding: 1rem 0;">Não foi possível carregar os comentários.</p>';
+    }
+}
+
+function atualizarContadorNome() {
+    document.getElementById('cont-nome').innerText = nomeInput.value.length + ' / 40 caracteres';
+}
+
+function atualizarContadorResposta() {
+    document.getElementById('cont-resposta').innerText = respostaInput.value.length + ' / 40 caracteres';
+}
+
+function aoSelecionarPergunta(pergunta) {
+    if (pergunta) {
+        boxRespostaSecreta.classList.remove('hidden');
+        respostaInput.required = true;
+    } else {
+        boxRespostaSecreta.classList.add('hidden');
+        respostaInput.required = false;
+        respostaInput.value = '';
+        atualizarContadorResposta();
     }
 }
 

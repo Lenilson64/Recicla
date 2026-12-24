@@ -9,12 +9,27 @@ var listaCache = [];
 var statusAtualDescarte = 'ativas';
 var ICONE_PIN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>';
 
+function atualizarContadoresItem() {
+    var nomeEl = document.getElementById('item-nome');
+    var bairroEl = document.getElementById('item-bairro');
+    var obsEl = document.getElementById('item-obs');
+
+    document.getElementById('cont-item-nome').innerText = nomeEl.value.length + ' / 40 caracteres';
+    document.getElementById('cont-item-bairro').innerText = bairroEl.value.length + ' / 20 caracteres';
+    document.getElementById('cont-item-obs').innerText = obsEl.value.length + ' / 255 caracteres';
+
+    // Ajusta a altura do campo de observação conforme as linhas preenchidas
+    obsEl.style.height = 'auto';
+    obsEl.style.height = Math.max(48, obsEl.scrollHeight) + 'px';
+}
+
 function abrirModalNovoItem() {
     document.getElementById('form-item').reset();
     document.getElementById('item-id-edicao').value = '';
     document.getElementById('modal-item-titulo').innerText = 'Cadastrar Objeto';
     document.getElementById('modal-item-subtitulo').innerText = 'Informe o que você precisa descartar e o bairro.';
     document.getElementById('btn-salvar-item').innerText = 'Disponibilizar para Coleta';
+    atualizarContadoresItem();
     modalItem.classList.remove('hidden');
 }
 
@@ -24,12 +39,13 @@ function abrirModalEditarItem(idItem) {
 
     document.getElementById('item-id-edicao').value = item.id;
     document.getElementById('item-nome').value = item.item;
-    document.getElementById('item-bairro').value = item.bairro.toUpperCase();
+    document.getElementById('item-bairro').value = item.bairro;
     document.getElementById('item-obs').value = item.observacao || '';
 
     document.getElementById('modal-item-titulo').innerText = 'Editar Objeto';
     document.getElementById('modal-item-subtitulo').innerText = 'Altere as informações do objeto cadastrado.';
     document.getElementById('btn-salvar-item').innerText = 'Salvar Alterações';
+    atualizarContadoresItem();
     modalItem.classList.remove('hidden');
 }
 
@@ -37,6 +53,7 @@ function fecharModalItem() {
     modalItem.classList.add('hidden');
     document.getElementById('form-item').reset();
     document.getElementById('item-id-edicao').value = '';
+    atualizarContadoresItem();
 }
 
 function filtrarStatusDescarte(status, btn) {
@@ -118,8 +135,16 @@ function renderizarMeusItens() {
                 '<button class="btn-excluir" onclick="removerItem(' + item.id + ')">Excluir</button>' +
                 '</div>';
         } else if (item.status === 'reservado') {
+            var telColetorLimpo = item.coletor ? item.coletor.replace(/\D/g, '') : '';
+            var btnWhatsColetor = telColetorLimpo
+                ? '<a href="https://wa.me' + telColetorLimpo + '" target="_blank" class="btn-whats">Chamar Coletor no WhatsApp</a>'
+                : '';
+
             botoesHtml =
-                '<button class="btn-excluir" onclick="removerItem(' + item.id + ')">Cancelar / Excluir Item</button>';
+                '<div style="display: flex; flex-direction: column; gap: 8px;">' +
+                btnWhatsColetor +
+                '<button class="btn-excluir" onclick="removerItem(' + item.id + ')">Cancelar / Excluir Item</button>' +
+                '</div>';
         } else if (item.status === 'concluido' && item.dataConclusao) {
             var dataFormatada = new Date(item.dataConclusao).toLocaleDateString('pt-BR');
             botoesHtml = '<small style="color: var(--primary); font-weight: 600;">✓ Recolhido em ' + dataFormatada + '</small>';
@@ -129,7 +154,7 @@ function renderizarMeusItens() {
         card.className = 'item-card';
         card.innerHTML =
             '<div class="item-header">' +
-            '<span class="local" style="margin:0;">' + ICONE_PIN_SVG + ' ' + item.bairro.toUpperCase() + '</span>' +
+            '<span class="local" style="margin:0;">' + ICONE_PIN_SVG + ' ' + item.bairro + '</span>' +
             '<span class="status-tag ' + item.status + '">' + textoStatus + '</span>' +
             '</div>' +
             '<h3 style="margin-top:8px;">' + item.item + '</h3>' +
@@ -162,14 +187,17 @@ async function dispensarAvisoColetor(idItem) {
 
 async function salvarDescarte(event) {
     event.preventDefault();
+    var nomeObj = document.getElementById('item-nome').value.trim().slice(0, 40);
+    var bairroObj = document.getElementById('item-bairro').value.trim().toUpperCase().slice(0, 20)
+    var obsObj = document.getElementById('item-obs').value.trim().slice(0, 255);
+
+    if (!nomeObj) return;
+
     var btn = document.getElementById('btn-salvar-item');
     btn.disabled = true;
     btn.innerText = 'Salvando...';
 
     var idEdicao = document.getElementById('item-id-edicao').value;
-    var nomeObj = document.getElementById('item-nome').value.trim();
-    var bairroObj = document.getElementById('item-bairro').value.trim().toUpperCase();
-    var obsObj = document.getElementById('item-obs').value.trim();
 
     try {
         var res = await lerBancoGitHub();
@@ -200,7 +228,6 @@ async function salvarDescarte(event) {
             dados.descartes.unshift(novoDescarte);
             await salvarBancoGitHub(dados, sha, 'Novo item para descarte: ' + novoDescarte.item);
         }
-
         fecharModalItem();
         carregarMeusItens();
     } catch (e) {
@@ -210,15 +237,12 @@ async function salvarDescarte(event) {
         btn.disabled = false;
     }
 }
-
 async function removerItem(idItem) {
     if (!confirm('Deseja realmente excluir este item?')) return;
-
     try {
         var res = await lerBancoGitHub();
         var dados = res.dados;
         var sha = res.sha;
-
         var index = dados.descartes.findIndex(function (i) { return i.id === idItem; });
         if (index !== -1) {
             if (dados.descartes[index].status === 'reservado') {
@@ -228,7 +252,6 @@ async function removerItem(idItem) {
                 dados.descartes.splice(index, 1);
             }
         }
-
         await salvarBancoGitHub(dados, sha, 'Item excluído pelo descartante: #' + idItem);
         carregarMeusItens();
     } catch (e) {
@@ -236,7 +259,6 @@ async function removerItem(idItem) {
         alert('Erro ao remover item.');
     }
 }
-
 function abrirModalExcluirConta() {
     document.getElementById('form-excluir-conta').reset();
     document.getElementById('modal-excluir-conta').classList.remove('hidden');

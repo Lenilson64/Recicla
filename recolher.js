@@ -49,7 +49,7 @@ function atualizarResumo() {
 
     var contagem = {};
     minhasConcluidas.forEach(function (item) {
-        var b = item.bairro.trim().toUpperCase();
+        var b = item.bairro.trim();
         contagem[b] = (contagem[b] || 0) + 1;
     });
 
@@ -65,7 +65,7 @@ function popularFiltroBairros() {
     var valorAnterior = select.value;
 
     var listaBairros = cacheDados.descartes.map(function (i) {
-        return i.bairro.trim().toUpperCase();
+        return i.bairro.trim();
     });
     var bairrosUnicos = Array.from(new Set(listaBairros)).sort();
 
@@ -104,7 +104,7 @@ function renderizarLista() {
     var meuTel = usuario.whatsapp.replace(/\D/g, '');
 
     var itensFiltrados = cacheDados.descartes.filter(function (item) {
-        var matchBairro = (bairroAtual === 'todos') || (item.bairro.trim().toUpperCase() === bairroAtual.toUpperCase());
+        var matchBairro = (bairroAtual === 'todos') || (item.bairro.trim() === bairroAtual);
         if (!matchBairro) return false;
 
         var telColetor = item.coletor ? item.coletor.replace(/\D/g, '') : '';
@@ -159,7 +159,7 @@ function renderizarLista() {
 
         card.innerHTML =
             '<div class="item-header">' +
-            '<span class="local" style="margin:0;">' + ICONE_PIN_SVG + ' ' + item.bairro.toUpperCase() + '</span>' +
+            '<span class="local" style="margin:0;">' + ICONE_PIN_SVG + ' ' + item.bairro + '</span>' +
             '<span class="status-tag ' + item.status + '">' + badgeTexto + '</span>' +
             '</div>' +
             '<h3 style="margin: 8px 0;">' + item.item + '</h3>' +
