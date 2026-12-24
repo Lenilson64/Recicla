@@ -1,4 +1,4 @@
-var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAx7b4776Erac-zhdJk9LTrF1j6TlzNJBmIx7SF-9Du2Sh8RsDzvsanw49gAagjTZc/exec';
+var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_oMPUSIkEN3zDeZFMdPcbfgZrCrgUtBwIwgyg8NT-QTcsYJ-hIEThG_xNmwFC0GCO/exec';
 
 async function lerBancoGitHub() {
     var response = await fetch(GOOGLE_SCRIPT_URL + '?t=' + Date.now());
