@@ -21,7 +21,7 @@
     </header>
 
     <main class="container">
-        <section class="hero">
+        <section class="texto">
             <h2>Dê o destino certo ao que você não usa mais.</h2>
             <p>Conectamos quem precisa descartar objetos com coletores próximos.</p>
         </section>
@@ -60,17 +60,25 @@
                 </svg>
             </div>
         </section>
+
         <!-- Seção dos Últimos 3 Feedbacks -->
-        <section id="secao-feedbacks" class="feedbacks-home">
+        <section id="secao-feedbacks" class="feedbacks">
             <h3 class="titulo-secao-home">Comentários e opiniões de nossos usuários sobre o Recicla+</h3>
-            <div id="lista-feedbacks-home" class="lista-feedbacks-home">
+            <div id="lista-feedbacks" class="lista-feedbacks">
                 <p class="loading" style="padding: 1rem 0;">Carregando comentários...</p>
             </div>
         </section>
 
+        <section id="secao-feedbacks" class="feedbacks">
+        </section>
+
+        <section class="texto">
+            <p>2026 - Desenvolvido por Lenilson.</p>
+        </section>
+
     </main>
 
-    <!-- Modal de Login / Cadastro / Recuperação -->
+    <!-- Login / Cadastro / Recuperação -->
     <div id="modal" class="modal hidden">
         <div class="modal-content">
             <span class="close-btn" onclick="fecharModal()">&times;</span>
@@ -96,7 +104,7 @@
                     title="A senha deve ter no mínimo 8 caracteres, contendo apenas letras e números (sem caracteres especiais)."
                     oninput="this.value = this.value.replace(/[^A-Za-z0-9]/g, '')" required>
 
-                <!-- Campos de Pergunta Secreta (Apenas no Cadastro) -->
+                <!-- Campos de Pergunta Secreta -->
                 <div id="campos-seguranca" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
                     <select id="pergunta-secreta">
                         <option value="">Escolha uma pergunta secreta...</option>
@@ -111,7 +119,7 @@
 
                 <button type="submit" id="btn-submit" class="btn-submit">Continuar</button>
 
-                <!-- Botão Recuperar Senha (Apenas no Login) -->
+                <!-- Botão Recuperar Senha -->
                 <button type="button" id="btn-abrir-recuperar" class="hidden" onclick="abrirRecuperacaoSenha()"
                     style="background: none; border: none; color: var(--secondary); font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 8px; text-decoration: underline;">
                     Esqueci minha senha
@@ -125,10 +133,10 @@
 
                 <button type="button" id="btn-buscar-pergunta" class="btn-submit"
                     style="background-color: var(--secondary); margin-top: 0;" onclick="buscarPerguntaSecreta()">
-                    Buscar Pergunta Secreta
+                    Avançar
                 </button>
 
-                <!-- Etapa 2 da Recuperação (Liberada após achar o WhatsApp) -->
+                <!-- Etapa 2 da Recuperação -->
                 <div id="etapa-resposta-recuperacao" class="hidden"
                     style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
                     <div

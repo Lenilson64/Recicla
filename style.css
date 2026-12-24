@@ -25,7 +25,6 @@ body {
     line-height: 1.5;
 }
 
-/* Cabeçalho */
 .navbar {
     background-color: var(--white);
     padding: 1rem 1.25rem;
@@ -56,7 +55,6 @@ body {
     gap: 8px;
 }
 
-/* Padrão 1: Botões do Cabeçalho (Excluir Conta e Sair) */
 .btn-login,
 .btn-excluir-conta {
     background: transparent;
@@ -93,30 +91,28 @@ body {
     background-color: #ffebee;
 }
 
-/* Container Principal */
 .container {
     max-width: 600px;
     margin: 0 auto;
     padding: 1.5rem;
 }
 
-.hero {
+.texto {
     text-align: center;
     margin-bottom: 2rem;
 }
 
-.hero h2 {
+.texto h2 {
     font-size: 1.6rem;
     margin-bottom: 0.5rem;
     color: var(--text);
 }
 
-.hero p {
+.texto p {
     color: var(--text-muted);
     font-size: 0.95rem;
 }
 
-/* Cards de Acesso (Página Inicial) */
 .cards-acesso {
     display: flex;
     flex-direction: column;
@@ -184,7 +180,6 @@ body {
     margin-left: auto;
 }
 
-/* Modal */
 .modal {
     position: fixed;
     top: 0;
@@ -278,7 +273,6 @@ select:focus {
     display: none;
 }
 
-/* Padrão 2: Botões Principais de Formulário (Modal) */
 .btn-submit {
     width: 100%;
     height: 48px;
@@ -301,7 +295,6 @@ select:focus {
     opacity: 0.92;
 }
 
-/* Banner Superior dos Painéis */
 .user-banner {
     display: flex;
     justify-content: space-between;
@@ -313,7 +306,6 @@ select:focus {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
-/* Padrão 3: Botões do Banner Superior (+ Descartar e Atualizar) */
 .btn-novo-item,
 .badge {
     height: 38px;
@@ -341,7 +333,6 @@ select:focus {
     border: none;
 }
 
-/* Resumo de Coletas Concluídas */
 .resumo-box {
     background: var(--white);
     border-radius: 14px;
@@ -405,7 +396,6 @@ select:focus {
     border-radius: 6px;
 }
 
-/* Filtros (Abas e Bairro) */
 .filtros {
     display: flex;
     gap: 8px;
@@ -446,7 +436,6 @@ select:focus {
     height: 44px;
 }
 
-/* Lista e Cards de Itens */
 .lista-itens {
     display: flex;
     flex-direction: column;
@@ -510,7 +499,6 @@ select:focus {
     margin-bottom: 1rem;
 }
 
-/* Padrão 4: Todos os Botões de Ação nos Cards (Mesma Altura e Fonte) */
 .btn-aceitar,
 .btn-whats,
 .btn-concluir,
@@ -579,7 +567,6 @@ select:focus {
     background-color: #ffebee;
 }
 
-/* Mensagens de Estado */
 .loading,
 .vazio,
 .erro {
@@ -588,7 +575,6 @@ select:focus {
     padding: 2rem 0;
 }
 
-/* Rodapé e Modal de Comentários */
 .feedback-footer {
     max-width: 600px;
     margin: 2rem auto 2.5rem auto;
@@ -638,8 +624,7 @@ textarea:focus {
     border-color: var(--primary);
 }
 
-/* Seção de Feedbacks na Página Principal */
-.feedbacks-home {
+.feedbacks {
     margin-top: 2rem;
     padding-top: 1.5rem;
     border-top: 1px solid #cfd8dc;
@@ -652,7 +637,7 @@ textarea:focus {
     text-align: center;
 }
 
-.lista-feedbacks-home {
+.lista-feedbacks {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meus Descartes - Recicla+</title>
+    <title>Meus Descartes - EcoConecta</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -33,14 +33,20 @@
             <button onclick="abrirModalNovoItem()" class="btn-novo-item">+ Descartar</button>
         </div>
 
-        <h3 style="font-size: 1rem; margin-bottom: 1rem; color: var(--text-muted);">Meus Objetos Cadastrados</h3>
+        <!-- Abas de Filtro (Ativas / Finalizadas) -->
+        <div class="filtros">
+            <button id="btn-tab-ativas" class="filtro-btn ativo"
+                onclick="filtrarStatusDescarte('ativas', this)">Ativas</button>
+            <button id="btn-tab-finalizadas" class="filtro-btn"
+                onclick="filtrarStatusDescarte('finalizadas', this)">Finalizadas</button>
+        </div>
 
         <div id="lista-meus-descartes" class="lista-itens">
             <p class="loading">Carregando seus itens...</p>
         </div>
     </main>
 
-    <!-- Modal para Cadastrar ou Editar Objeto -->
+    <!-- Cadastrar ou Editar Objeto -->
     <div id="modal-item" class="modal hidden">
         <div class="modal-content">
             <span class="close-btn" onclick="fecharModalItem()">&times;</span>
@@ -59,13 +65,13 @@
         </div>
     </div>
 
-    <!-- Modal de Confirmação para Excluir Cadastro -->
+    <!-- Confirmação para Excluir Cadastro -->
     <div id="modal-excluir-conta" class="modal hidden">
         <div class="modal-content">
             <span class="close-btn" onclick="fecharModalExcluirConta()">&times;</span>
             <h3 style="color: #e53935;">Excluir Cadastro</h3>
-            <p>Esta ação apagará sua conta e todos os objetos cadastrados por você.</p>
-            <p><strong>Digite sua senha para confirmar.</strong></p>
+            <p>Esta ação apagará sua conta e todos os objetos cadastrados por você. <strong>Digite sua senha para
+                    confirmar.</strong></p>
 
             <form id="form-excluir-conta" onsubmit="confirmarExclusaoConta(event)">
                 <input type="password" id="senha-confirmacao-exclusao" placeholder="Digite sua senha atual" required>
@@ -78,8 +84,6 @@
     <script src="github-db.js"></script>
     <script src="descartar.js"></script>
     <script src="feedback.js"></script>
-</body>
-
 </body>
 
 </html>

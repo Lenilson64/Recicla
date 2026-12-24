@@ -14,8 +14,7 @@ async function lerBancoGitHub() {
 
 async function salvarBancoGitHub(novosDados, sha, mensagemCommit) {
     console.log('Salvando no Google Sheets:', mensagemCommit);
-    
-    // Usa text/plain para evitar bloqueio de preflight CORS do navegador com Apps Script
+
     var response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         headers: {
@@ -35,7 +34,7 @@ async function gerarHash(texto) {
     var data = encoder.encode(texto);
     var hashBuffer = await crypto.subtle.digest('SHA-256', data);
     var hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray.map(function(b) {
+    return hashArray.map(function (b) {
         return b.toString(16).padStart(2, '0');
     }).join('');
 }

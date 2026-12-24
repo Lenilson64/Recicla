@@ -203,7 +203,6 @@ async function processarAcesso(event) {
     }
 }
 
-// Funções de Recuperação de Senha
 function abrirRecuperacaoSenha() {
     formAcesso.classList.add('hidden');
     formRecuperar.reset();
@@ -320,7 +319,7 @@ async function processarRecuperacao(event) {
 
 // Carregar Últimos 3 Feedbacks na Página Principal
 async function carregarUltimosFeedbacks() {
-    var containerEl = document.getElementById('lista-feedbacks-home');
+    var containerEl = document.getElementById('lista-feedbacks');
     if (!containerEl) return;
 
     try {
