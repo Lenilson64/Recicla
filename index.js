@@ -322,30 +322,45 @@ async function processarRecuperacao(event) {
 async function carregarUltimosFeedbacks() {
     var containerEl = document.getElementById('lista-feedbacks-home');
     if (!containerEl) return;
+
     try {
         var res = await lerBancoGitHub();
         var comentarios = (res.dados && res.dados.comentarios) ? res.dados.comentarios : [];
         var ultimosTres = comentarios.slice(0, 3);
+
         if (ultimosTres.length === 0) {
-            containerEl.innerHTML = 'Ainda não há comentários registrados.';
+            containerEl.innerHTML = '<p class="vazio" style="padding: 1rem 0;">Ainda não há comentários registrados.</p>';
             return;
         }
+
         containerEl.innerHTML = '';
+
         ultimosTres.forEach(function (item) {
             var card = document.createElement('div');
             card.className = 'feedback-item-home';
-            var nomeAutor = item.autor || 'Usuário';
-            var tipoFeedback = item.tipo || 'Comentário';
-            var mensagemTexto = item.mensagem || '';
-            card.innerHTML =
-                'Por: ' + nomeAutor + '' +
-                '' + tipoFeedback + '' +
-                '' + mensagemTexto + '';
+
+            var divAutor = document.createElement('div');
+            divAutor.className = 'fb-autor';
+            divAutor.innerText = 'Por: ' + (item.autor || 'Usuário');
+
+            var divTipo = document.createElement('div');
+            divTipo.className = 'fb-tipo';
+            divTipo.innerText = item.tipo || 'Comentário';
+
+            var divCaixa = document.createElement('div');
+            divCaixa.className = 'fb-caixa-texto';
+            divCaixa.innerText = item.mensagem || '';
+
+            card.appendChild(divAutor);
+            card.appendChild(divTipo);
+            card.appendChild(divCaixa);
+
             containerEl.appendChild(card);
         });
     } catch (e) {
         console.error(e);
-        containerEl.innerHTML = 'Não foi possível carregar os comentários.';
+        containerEl.innerHTML = '<p class="erro" style="padding: 1rem 0;">Não foi possível carregar os comentários.</p>';
     }
 }
+
 carregarUltimosFeedbacks();
