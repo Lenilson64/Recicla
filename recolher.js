@@ -140,7 +140,7 @@ function renderizarLista() {
         } else if (item.status === 'reservado') {
             acoesHtml =
                 '<div style="display: flex; flex-direction: column; gap: 8px;">' +
-                '<a href="https://wa.me' + telefoneLimpo + '" target="_blank" class="btn-whats" style="display:block; text-align:center; padding:10px; border-radius:10px; font-weight:600; font-size:0.85rem; text-decoration:none;">Chamar no WhatsApp</a>' +
+                '<a href="https://wa.me' + telefoneLimpo + '" target="_blank" class="btn-whats">Chamar no WhatsApp</a>' +
                 '<div class="acoes-duplas">' +
                 '<button class="btn-excluir" onclick="cancelarColeta(' + item.id + ')">Cancelar Coleta</button>' +
                 '<button class="btn-concluir" onclick="concluirColeta(' + item.id + ')">Coleta Concluída</button>' +
@@ -245,6 +245,7 @@ async function concluirColeta(idItem) {
         alert('Erro ao finalizar coleta.');
     }
 }
+
 async function dispensarItemCancelado(idItem) {
     try {
         var res = await lerBancoGitHub();
@@ -279,11 +280,12 @@ async function confirmarExclusaoConta(event) {
         var res = await lerBancoGitHub();
         var dados = res.dados;
         var sha = res.sha;
+        var senhaHash = await gerarHash(senhaDigitada);
         var userBanco = dados.usuarios.find(function (u) {
             var telSalvo = u.whatsapp ? u.whatsapp.replace(/\D/g, '') : '';
             return telSalvo === meuTel;
         });
-        if (!userBanco || userBanco.senha !== senhaDigitada) {
+        if (!userBanco || userBanco.senha !== senhaHash) {
             alert('Senha incorreta. A exclusão foi bloqueada.');
             return;
         }

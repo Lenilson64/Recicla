@@ -128,18 +128,18 @@ async function processarAcesso(event) {
         var res = await lerBancoGitHub();
         var dados = res.dados;
         var sha = res.sha;
+        var senhaHash = await gerarHash(senha);
 
         if (modoAtual === 'login') {
             var usuario = dados.usuarios.find(function (u) {
                 var telSalvo = u.whatsapp ? u.whatsapp.replace(/\D/g, '') : '';
-                return telSalvo === telefoneLimpo && u.senha === senha;
+                return telSalvo === telefoneLimpo && u.senha === senhaHash;
             });
             if (!usuario) {
                 alert('WhatsApp ou senha incorretos.');
                 return;
             }
 
-            // Registra data e hora exclusivamente no Login
             var agora = new Date();
             var dataHoraFormatada = agora.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 
@@ -175,14 +175,16 @@ async function processarAcesso(event) {
             return;
         }
 
+        var respostaHash = await gerarHash(respostaInput.value.trim().toLowerCase());
+
         var novoUsuario = {
             id: Date.now(),
             tipo: modoAtual,
             nome: nomeInput.value.trim(),
             whatsapp: whatsappDigitado,
-            senha: senha,
+            senha: senhaHash,
             perguntaSecreta: perguntaInput.value,
-            respostaSecreta: respostaInput.value.trim().toLowerCase(),
+            respostaSecreta: respostaHash,
             dataCadastro: new Date().toISOString()
         };
 
@@ -201,8 +203,7 @@ async function processarAcesso(event) {
     }
 }
 
-// --- Funções de Recuperação de Senha ---
-
+// Funções de Recuperação de Senha
 function abrirRecuperacaoSenha() {
     formAcesso.classList.add('hidden');
     formRecuperar.reset();
@@ -297,11 +298,14 @@ async function processarRecuperacao(event) {
             alert('Usuário não encontrado.');
             return;
         }
-        if (dados.usuarios[index].respostaSecreta !== respostaDigitada) {
+        var respostaHash = await gerarHash(respostaDigitada);
+        if (dados.usuarios[index].respostaSecreta !== respostaHash) {
             alert('Resposta secreta incorreta. Tente novamente.');
             return;
+
+
         }
-        dados.usuarios[index].senha = novaSenha;
+        dados.usuarios[index].senha = await gerarHash(novaSenha);
         await salvarBancoGitHub(dados, sha, 'Senha redefinida: ' + dados.usuarios[index].nome);
         alert('Senha alterada com sucesso! Faça login com a nova senha.');
         abrirModal('login');
@@ -314,43 +318,34 @@ async function processarRecuperacao(event) {
     }
 }
 
+// Carregar Últimos 3 Feedbacks na Página Principal
 async function carregarUltimosFeedbacks() {
     var containerEl = document.getElementById('lista-feedbacks-home');
     if (!containerEl) return;
-
     try {
         var res = await lerBancoGitHub();
         var comentarios = (res.dados && res.dados.comentarios) ? res.dados.comentarios : [];
-
-        // Pega os 3 comentários mais recentes
         var ultimosTres = comentarios.slice(0, 3);
-
         if (ultimosTres.length === 0) {
-            containerEl.innerHTML = '<p class="vazio" style="padding: 1rem 0;">Ainda não há comentários registrados.</p>';
+            containerEl.innerHTML = 'Ainda não há comentários registrados.';
             return;
         }
-
         containerEl.innerHTML = '';
-
         ultimosTres.forEach(function (item) {
             var card = document.createElement('div');
             card.className = 'feedback-item-home';
-
             var nomeAutor = item.autor || 'Usuário';
             var tipoFeedback = item.tipo || 'Comentário';
             var mensagemTexto = item.mensagem || '';
-
             card.innerHTML =
-                '<div class="fb-autor">Por: ' + nomeAutor + '</div>' +
-                '<div class="fb-tipo">' + tipoFeedback + '</div>' +
-                '<div class="fb-caixa-texto">' + mensagemTexto + '</div>';
-
+                'Por: ' + nomeAutor + '' +
+                '' + tipoFeedback + '' +
+                '' + mensagemTexto + '';
             containerEl.appendChild(card);
         });
     } catch (e) {
         console.error(e);
-        containerEl.innerHTML = '<p class="erro" style="padding: 1rem 0;">Não foi possível carregar os comentários.</p>';
+        containerEl.innerHTML = 'Não foi possível carregar os comentários.';
     }
 }
-
 carregarUltimosFeedbacks();

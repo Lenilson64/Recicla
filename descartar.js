@@ -67,7 +67,6 @@ async function carregarMeusItens() {
 
             var obsHtml = item.observacao ? '<p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Obs: ' + item.observacao + '</p>' : '';
 
-            // Aviso quando o coletor cancelou uma retirada anteriormente aceita
             var avisoColetorHtml = '';
             if (item.status === 'disponivel' && item.canceladoPeloColetor) {
                 var nomeEx = item.exColetorNome ? ' (' + item.exColetorNome + ')' : '';
@@ -229,12 +228,14 @@ async function confirmarExclusaoConta(event) {
         var res = await lerBancoGitHub();
         var dados = res.dados;
         var sha = res.sha;
+        var senhaHash = await gerarHash(senhaDigitada);
 
         var userBanco = dados.usuarios.find(function (u) {
             var telSalvo = u.whatsapp ? u.whatsapp.replace(/\D/g, '') : '';
             return telSalvo === meuTel;
         });
-        if (!userBanco || userBanco.senha !== senhaDigitada) {
+
+        if (!userBanco || userBanco.senha !== senhaHash) {
             alert('Senha incorreta. A exclusão foi bloqueada.');
             return;
         }

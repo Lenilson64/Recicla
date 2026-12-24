@@ -29,3 +29,13 @@ async function salvarBancoGitHub(novosDados, sha, mensagemCommit) {
     }
     return await response.json();
 }
+
+async function gerarHash(texto) {
+    var encoder = new TextEncoder();
+    var data = encoder.encode(texto);
+    var hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    var hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(function(b) {
+        return b.toString(16).padStart(2, '0');
+    }).join('');
+}
