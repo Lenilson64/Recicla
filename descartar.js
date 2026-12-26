@@ -135,7 +135,7 @@ function renderizarMeusItens() {
         var fotoHtml = '';
         if (listaFotos.length > 0) {
             var imgs = listaFotos.map(function (src) {
-                return '<img src="' + src + '" alt="Foto do objeto" class="foto-galeria-item">';
+                return '<img src="' + src + '" alt="Foto do objeto" class="foto-galeria-item" onclick="abrirZoomFoto(this.src)">';
             }).join('');
             fotoHtml = '<div class="galeria-card-fotos qtd-' + listaFotos.length + '">' + imgs + '</div>';
         }

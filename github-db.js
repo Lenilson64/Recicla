@@ -38,3 +38,25 @@ async function gerarHash(texto) {
         return b.toString(16).padStart(2, '0');
     }).join('');
 }
+
+function abrirZoomFoto(src) {
+    var modalZoom = document.getElementById('modal-zoom-foto');
+    if (!modalZoom) {
+        var htmlZoom =
+            '<div id="modal-zoom-foto" class="modal-zoom hidden" onclick="fecharZoomFoto()">' +
+            '<span class="fechar-zoom" onclick="fecharZoomFoto()">&times;</span>' +
+            '<img id="img-zoom-ampliada" src="" alt="Foto ampliada" onclick="event.stopPropagation()">' +
+            '</div>';
+        document.body.insertAdjacentHTML('beforeend', htmlZoom);
+        modalZoom = document.getElementById('modal-zoom-foto');
+    }
+    document.getElementById('img-zoom-ampliada').src = src;
+    modalZoom.classList.remove('hidden');
+}
+
+function fecharZoomFoto() {
+    var modalZoom = document.getElementById('modal-zoom-foto');
+    if (modalZoom) {
+        modalZoom.classList.add('hidden');
+    }
+}
