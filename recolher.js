@@ -134,13 +134,22 @@ function renderizarLista() {
         var telefoneLimpo = item.whatsapp ? item.whatsapp.replace(/\D/g, '') : '';
         var obsHtml = item.observacao ? '<p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Obs: ' + item.observacao + '</p>' : '';
 
+        var listaFotos = (item.fotos && item.fotos.length > 0) ? item.fotos : (item.foto ? [item.foto] : []);
+        var fotoHtml = '';
+        if (listaFotos.length > 0) {
+            var imgs = listaFotos.map(function (src) {
+                return '<img src="' + src + '" alt="Foto do objeto" class="foto-galeria-item">';
+            }).join('');
+            fotoHtml = '<div class="galeria-card-fotos qtd-' + listaFotos.length + '">' + imgs + '</div>';
+        }
+
         var acoesHtml = '';
         if (item.status === 'disponivel') {
             acoesHtml = '<button class="btn-aceitar" onclick="aceitarColeta(' + item.id + ')">Assumir Coleta</button>';
         } else if (item.status === 'reservado') {
             acoesHtml =
                 '<div style="display: flex; flex-direction: column; gap: 8px;">' +
-                '<a href="https://wa.me' + telefoneLimpo + '" target="_blank" class="btn-whats">Chamar no WhatsApp</a>' +
+                '<a href="https://wa.me/' + telefoneLimpo + '" target="_blank" class="btn-whats">Chamar no WhatsApp</a>' +
                 '<div class="acoes-duplas">' +
                 '<button class="btn-excluir" onclick="cancelarColeta(' + item.id + ')">Cancelar Coleta</button>' +
                 '<button class="btn-concluir" onclick="concluirColeta(' + item.id + ')">Coleta Concluída</button>' +
@@ -164,6 +173,7 @@ function renderizarLista() {
             '</div>' +
             '<h3 style="margin: 8px 0;">' + item.item + '</h3>' +
             obsHtml +
+            fotoHtml +
             '<div class="item-actions">' + acoesHtml + '</div>';
 
         listaEl.appendChild(card);

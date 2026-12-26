@@ -11,6 +11,7 @@
 <body>
 
     <header class="navbar">
+
         <div class="logo">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -18,10 +19,12 @@
             </svg>
             <h1>Meus Descartes</h1>
         </div>
+
         <div class="nav-actions">
             <button class="btn-excluir-conta" onclick="abrirModalExcluirConta()">Excluir Conta</button>
             <button class="btn-login" onclick="sair()">Sair</button>
         </div>
+
     </header>
 
     <main class="container">
@@ -81,6 +84,14 @@
                         / 255 caracteres</small>
                 </div>
 
+                <div class="box-upload-foto">
+                    <label for="item-foto" id="label-upload-foto" class="label-upload-foto">📷 Adicionar Foto (0
+                        / 3)</label>
+                    <input type="file" id="item-foto" accept="image/*" multiple
+                        onchange="processarFotosSelecionadas(this)" style="display: none;">
+                    <div id="preview-fotos-grid" class="preview-fotos-grid hidden"></div>
+                </div>
+
                 <button type="submit" id="btn-salvar-item" class="btn-submit">Disponibilizar para Coleta</button>
             </form>
         </div>
@@ -88,6 +99,7 @@
 
     <!-- Confirmação para Excluir Cadastro -->
     <div id="modal-excluir-conta" class="modal hidden">
+
         <div class="modal-content">
             <span class="close-btn" onclick="fecharModalExcluirConta()">&times;</span>
             <h3 style="color: #e53935;">Excluir Cadastro</h3>
@@ -100,6 +112,7 @@
                     style="background-color: #e53935;">Confirmar Exclusão Definitiva</button>
             </form>
         </div>
+
     </div>
 
     <script src="github-db.js"></script>

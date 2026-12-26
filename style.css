@@ -1,10 +1,7 @@
 :root {
     --primary: #2e7d32;
-    /* Verde principal */
     --primary-light: #e8f5e9;
-    /* Verde claro fundo */
     --secondary: #0277bd;
-    /* Azul para coleta */
     --secondary-light: #e1f5fe;
     --bg: #f4f6f8;
     --text: #263238;
@@ -673,4 +670,99 @@ textarea:focus {
     color: var(--text);
     background-color: var(--bg);
     word-wrap: break-word;
+}
+
+.label-upload-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 44px;
+    border: 1.5px dashed var(--primary);
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.label-upload-foto:hover {
+    opacity: 0.88;
+}
+
+.preview-fotos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.preview-fotos-grid.hidden {
+    display: none;
+}
+
+.preview-foto-item {
+    position: relative;
+    height: 85px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #cfd8dc;
+}
+
+.preview-foto-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-remover-mini-foto {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(229, 57, 53, 0.92);
+    color: var(--white);
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.galeria-card-fotos {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.galeria-card-fotos.qtd-1 {
+    grid-template-columns: 1fr;
+}
+
+.galeria-card-fotos.qtd-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.galeria-card-fotos.qtd-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.foto-galeria-item {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #eceff1;
+}
+
+.galeria-card-fotos.qtd-1 .foto-galeria-item {
+    height: 200px;
 }

@@ -1,9 +1,11 @@
 var usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
+
 if (!usuario || usuario.tipo !== 'descartar') {
     window.location.href = 'index.html';
 }
 
 document.getElementById('nome-usuario').innerText = usuario ? usuario.nome : '';
+
 var modalItem = document.getElementById('modal-item');
 var listaCache = [];
 var statusAtualDescarte = 'ativas';
@@ -18,7 +20,6 @@ function atualizarContadoresItem() {
     document.getElementById('cont-item-bairro').innerText = bairroEl.value.length + ' / 20 caracteres';
     document.getElementById('cont-item-obs').innerText = obsEl.value.length + ' / 255 caracteres';
 
-    // Ajusta a altura do campo de observação conforme as linhas preenchidas
     obsEl.style.height = 'auto';
     obsEl.style.height = Math.max(48, obsEl.scrollHeight) + 'px';
 }
@@ -29,6 +30,7 @@ function abrirModalNovoItem() {
     document.getElementById('modal-item-titulo').innerText = 'Cadastrar Objeto';
     document.getElementById('modal-item-subtitulo').innerText = 'Informe o que você precisa descartar e o bairro.';
     document.getElementById('btn-salvar-item').innerText = 'Disponibilizar para Coleta';
+    limparTodasFotos();
     atualizarContadoresItem();
     modalItem.classList.remove('hidden');
 }
@@ -42,6 +44,15 @@ function abrirModalEditarItem(idItem) {
     document.getElementById('item-bairro').value = item.bairro;
     document.getElementById('item-obs').value = item.observacao || '';
 
+    if (item.fotos && item.fotos.length > 0) {
+        fotosAtuais = item.fotos.slice(0, 3);
+    } else if (item.foto) {
+        fotosAtuais = [item.foto];
+    } else {
+        fotosAtuais = [];
+    }
+    renderizarPreviewFotos();
+
     document.getElementById('modal-item-titulo').innerText = 'Editar Objeto';
     document.getElementById('modal-item-subtitulo').innerText = 'Altere as informações do objeto cadastrado.';
     document.getElementById('btn-salvar-item').innerText = 'Salvar Alterações';
@@ -53,6 +64,7 @@ function fecharModalItem() {
     modalItem.classList.add('hidden');
     document.getElementById('form-item').reset();
     document.getElementById('item-id-edicao').value = '';
+    limparTodasFotos();
     atualizarContadoresItem();
 }
 
@@ -115,7 +127,18 @@ function renderizarMeusItens() {
             textoStatus = 'Coletado por ' + (item.nomeColetor || 'Coletor');
         }
 
-        var obsHtml = item.observacao ? '<p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Obs: ' + item.observacao + '</p>' : '';
+        var obsHtml = item.observacao
+            ? '<p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Obs: ' + item.observacao + '</p>'
+            : '';
+
+        var listaFotos = (item.fotos && item.fotos.length > 0) ? item.fotos : (item.foto ? [item.foto] : []);
+        var fotoHtml = '';
+        if (listaFotos.length > 0) {
+            var imgs = listaFotos.map(function (src) {
+                return '<img src="' + src + '" alt="Foto do objeto" class="foto-galeria-item">';
+            }).join('');
+            fotoHtml = '<div class="galeria-card-fotos qtd-' + listaFotos.length + '">' + imgs + '</div>';
+        }
 
         var avisoColetorHtml = '';
         if (item.status === 'disponivel' && item.canceladoPeloColetor) {
@@ -137,7 +160,7 @@ function renderizarMeusItens() {
         } else if (item.status === 'reservado') {
             var telColetorLimpo = item.coletor ? item.coletor.replace(/\D/g, '') : '';
             var btnWhatsColetor = telColetorLimpo
-                ? '<a href="https://wa.me' + telColetorLimpo + '" target="_blank" class="btn-whats">Chamar Coletor no WhatsApp</a>'
+                ? '<a href="https://wa.me/' + telColetorLimpo + '" target="_blank" class="btn-whats">Chamar Coletor no WhatsApp</a>'
                 : '';
 
             botoesHtml =
@@ -159,6 +182,7 @@ function renderizarMeusItens() {
             '</div>' +
             '<h3 style="margin-top:8px;">' + item.item + '</h3>' +
             obsHtml +
+            fotoHtml +
             avisoColetorHtml +
             botoesHtml;
 
@@ -188,8 +212,8 @@ async function dispensarAvisoColetor(idItem) {
 async function salvarDescarte(event) {
     event.preventDefault();
     var nomeObj = document.getElementById('item-nome').value.trim().slice(0, 40);
-    var bairroObj = document.getElementById('item-bairro').value.trim().toUpperCase().slice(0, 20)
-    var obsObj = document.getElementById('item-obs').value.trim().slice(0, 255);
+    var bairroObj = document.getElementById('item-bairro').value.trim().toUpperCase().slice(0, 20);
+    var obsObj = document.getElementById('item-obs').value.trim().slice(0, 120);
 
     if (!nomeObj) return;
 
@@ -210,6 +234,8 @@ async function salvarDescarte(event) {
                 dados.descartes[index].item = nomeObj;
                 dados.descartes[index].bairro = bairroObj;
                 dados.descartes[index].observacao = obsObj;
+                dados.descartes[index].fotos = fotosAtuais;
+                dados.descartes[index].foto = null;
                 dados.descartes[index].dataEdicao = new Date().toISOString();
             }
             await salvarBancoGitHub(dados, sha, 'Item editado: #' + idEdicao);
@@ -219,6 +245,7 @@ async function salvarDescarte(event) {
                 item: nomeObj,
                 bairro: bairroObj,
                 observacao: obsObj,
+                fotos: fotosAtuais,
                 whatsapp: usuario.whatsapp,
                 nomeCriador: usuario.nome,
                 status: 'disponivel',
@@ -228,6 +255,7 @@ async function salvarDescarte(event) {
             dados.descartes.unshift(novoDescarte);
             await salvarBancoGitHub(dados, sha, 'Novo item para descarte: ' + novoDescarte.item);
         }
+
         fecharModalItem();
         carregarMeusItens();
     } catch (e) {
@@ -237,6 +265,7 @@ async function salvarDescarte(event) {
         btn.disabled = false;
     }
 }
+
 async function removerItem(idItem) {
     if (!confirm('Deseja realmente excluir este item?')) return;
     try {
@@ -259,14 +288,17 @@ async function removerItem(idItem) {
         alert('Erro ao remover item.');
     }
 }
+
 function abrirModalExcluirConta() {
     document.getElementById('form-excluir-conta').reset();
     document.getElementById('modal-excluir-conta').classList.remove('hidden');
 }
+
 function fecharModalExcluirConta() {
     document.getElementById('modal-excluir-conta').classList.add('hidden');
     document.getElementById('form-excluir-conta').reset();
 }
+
 async function confirmarExclusaoConta(event) {
     event.preventDefault();
     var senhaDigitada = document.getElementById('senha-confirmacao-exclusao').value;
@@ -319,12 +351,100 @@ async function confirmarExclusaoConta(event) {
         btn.innerText = 'Confirmar Exclusão Definitiva';
     }
 }
+
 function sair() {
     localStorage.removeItem('usuarioLogado');
     window.location.href = 'index.html';
 }
+
 var params = new URLSearchParams(window.location.search);
 if (params.get('acao') === 'novo') {
     abrirModalNovoItem();
 }
+
+var fotosAtuais = [];
+
+function processarFotosSelecionadas(input) {
+    if (!input.files || input.files.length === 0) return;
+
+    var espacoRestante = 3 - fotosAtuais.length;
+    if (espacoRestante <= 0) {
+        alert('Você já atingiu o limite máximo de 3 fotos por item.');
+        input.value = '';
+        return;
+    }
+
+    var arquivos = Array.from(input.files).slice(0, espacoRestante);
+    if (input.files.length > espacoRestante) {
+        alert('Apenas ' + espacoRestante + ' foto(s) foi(ram) adicionada(s) para respeitar o limite de 3 imagens.');
+    }
+
+    arquivos.forEach(function (arquivo) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            var img = new Image();
+            img.onload = function () {
+                var canvas = document.createElement('canvas');
+                var maxLargura = 380; // Tamanho otimizado para caber até 3 fotos leves no banco
+                var escala = maxLargura / img.width;
+                if (escala > 1) escala = 1;
+
+                canvas.width = img.width * escala;
+                canvas.height = img.height * escala;
+
+                var ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                var base64Comprimida = canvas.toDataURL('image/jpeg', 0.6);
+                if (fotosAtuais.length < 3) {
+                    fotosAtuais.push(base64Comprimida);
+                    renderizarPreviewFotos();
+                }
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(arquivo);
+    });
+
+    input.value = '';
+}
+
+function renderizarPreviewFotos() {
+    var grid = document.getElementById('preview-fotos-grid');
+    var label = document.getElementById('label-upload-foto');
+
+    label.innerText = '📷 Adicionar Fotos (' + fotosAtuais.length + ' / 3)';
+    label.style.display = fotosAtuais.length >= 3 ? 'none' : 'flex';
+
+    if (fotosAtuais.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        return;
+    }
+
+    grid.classList.remove('hidden');
+    grid.innerHTML = '';
+
+    fotosAtuais.forEach(function (src, index) {
+        var itemDiv = document.createElement('div');
+        itemDiv.className = 'preview-foto-item';
+        itemDiv.innerHTML =
+            '<img src="' + src + '" alt="Foto ' + (index + 1) + '">' +
+            '<button type="button" class="btn-remover-mini-foto" onclick="removerFotoUnica(' + index + ')" title="Remover foto">&times;</button>';
+        grid.appendChild(itemDiv);
+    });
+}
+
+function removerFotoUnica(index) {
+    fotosAtuais.splice(index, 1);
+    renderizarPreviewFotos();
+}
+
+function limparTodasFotos() {
+    fotosAtuais = [];
+    var inputFoto = document.getElementById('item-foto');
+    if (inputFoto) inputFoto.value = '';
+    renderizarPreviewFotos();
+}
+
 carregarMeusItens();
