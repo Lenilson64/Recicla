@@ -10,7 +10,7 @@
 
 <body>
 
-    <header class="navbar">
+    <header class="barra-nav">
         <div class="logo">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -18,7 +18,7 @@
             </svg>
             <h1>Área de Coleta</h1>
         </div>
-        <div class="nav-actions">
+        <div class="acao-nav">
             <button class="btn-excluir-conta" onclick="abrirModalExcluirConta()">Excluir Conta</button>
             <button class="btn-login" onclick="sair()">Sair</button>
         </div>
@@ -27,27 +27,31 @@
     <main class="container">
         <div class="user-banner">
             <div>
-                <p>Olá, <strong id="nome-coletor">...</strong>!</p>
-                <small style="color: var(--text-muted);">Gerencie suas coletas</small>
+                <p>Olá, <strong id="nome-coletor">...</strong>.</p>
+                <small style="color: var(--text-muted);">Gerencie suas coletas, organizadas em categorias de
+                    "Disponíveis", "Aceitas" e "Concluídas"</small>
             </div>
             <button onclick="carregarItens()" class="badge" style="border:none; cursor:pointer;">↻ Atualizar</button>
         </div>
-
+        <div>
+            <p class="aviso-valor" style="color: var(--text-muted);">
+                ⚠️ Valores devem ser negociados entre as partes, caso existir. ⚠️
+            </p>
+        </div>
         <div class="resumo-box">
             <div class="resumo-header">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                     <path
                         d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                 </svg>
-                <h4>Minhas Coletas Concluídas</h4>
+                <h4>Coletas Concluídas</h4>
             </div>
             <div class="resumo-dados">
                 <div class="resumo-total">
                     <strong id="total-concluidas">0</strong>
-                    <span>Total recolhido</span>
                 </div>
                 <div id="resumo-bairros" class="resumo-tags">
-                    <small>Nenhuma coleta finalizada ainda.</small>
+                    <small>Nenhuma coleta concluída ainda.</small>
                 </div>
             </div>
         </div>
@@ -55,8 +59,7 @@
         <div class="filtros">
             <button id="btn-tab-disponivel" class="filtro-btn ativo"
                 onclick="filtrarStatus('disponivel', this)">Disponíveis</button>
-            <button id="btn-tab-minhas" class="filtro-btn" onclick="filtrarStatus('reservado', this)">Minhas
-                Coletas</button>
+            <button id="btn-tab-minhas" class="filtro-btn" onclick="filtrarStatus('reservado', this)">Aceitas</button>
             <button id="btn-tab-concluido" class="filtro-btn"
                 onclick="filtrarStatus('concluido', this)">Concluídas</button>
         </div>
@@ -74,9 +77,9 @@
     </main>
 
     <!-- Confirmação para Excluir Cadastro -->
-    <div id="modal-excluir-conta" class="modal hidden">
-        <div class="modal-content">
-            <span class="close-btn" onclick="fecharModalExcluirConta()">&times;</span>
+    <div id="modal-excluir-conta" class="modal oculto">
+        <div class="modal-conteudo">
+            <span class="btn-fechar" onclick="fecharModalExcluirConta()">&times;</span>
             <h3 style="color: #e53935;">Excluir Cadastro</h3>
             <p>Esta ação apagará sua conta e seu histórico de coletas. Itens em andamento voltarão a ficar disponíveis.
             </p>

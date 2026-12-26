@@ -10,7 +10,7 @@
 
 <body>
 
-    <header class="navbar">
+    <header class="barra-nav">
 
         <div class="logo">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -20,7 +20,7 @@
             <h1>Meus Descartes</h1>
         </div>
 
-        <div class="nav-actions">
+        <div class="acao-nav">
             <button class="btn-excluir-conta" onclick="abrirModalExcluirConta()">Excluir Conta</button>
             <button class="btn-login" onclick="sair()">Sair</button>
         </div>
@@ -30,17 +30,22 @@
     <main class="container">
         <div class="user-banner">
             <div>
-                <p>Olá, <strong id="nome-usuario">...</strong>!</p>
-                <small style="color: var(--text-muted);">Gerencie seus descartes</small>
+                <p>Olá, <strong id="nome-usuario">...</strong>.</p>
+                <small style="color: var(--text-muted);">Gerencie seus descartes, organizados em categorias de "Ativos"
+                    e "Finalizados"</small>
             </div>
-            <button onclick="abrirModalNovoItem()" class="btn-novo-item">+ Descartar</button>
+            <button onclick="abrirModalNovoItem()" class="btn-novo-item">+ Novo Descarte</button>
         </div>
-
+        <div>
+            <p class="aviso-valor" style="color: var(--text-muted);">
+                ⚠️ Valores devem ser negociados entre as partes, caso existir. ⚠️
+            </p>
+        </div>
         <div class="filtros">
             <button id="btn-tab-ativas" class="filtro-btn ativo"
-                onclick="filtrarStatusDescarte('ativas', this)">Ativas</button>
+                onclick="filtrarStatusDescarte('ativas', this)">Ativos</button>
             <button id="btn-tab-finalizadas" class="filtro-btn"
-                onclick="filtrarStatusDescarte('finalizadas', this)">Finalizadas</button>
+                onclick="filtrarStatusDescarte('finalizadas', this)">Finalizados</button>
         </div>
 
         <div id="lista-meus-descartes" class="lista-itens">
@@ -49,9 +54,9 @@
     </main>
 
     <!-- Cadastrar ou Editar Objeto -->
-    <div id="modal-item" class="modal hidden">
-        <div class="modal-content">
-            <span class="close-btn" onclick="fecharModalItem()">&times;</span>
+    <div id="modal-item" class="modal oculto">
+        <div class="modal-conteudo">
+            <span class="btn-fechar" onclick="fecharModalItem()">&times;</span>
             <h3 id="modal-item-titulo">Cadastrar Objeto</h3>
             <p id="modal-item-subtitulo">Informe o que você precisa descartar e o bairro.</p>
 
@@ -78,7 +83,7 @@
                 <div>
                     <textarea id="item-obs" rows="1" maxlength="255"
                         placeholder="Observação (Ex: Precisa descer escadas)" oninput="atualizarContadoresItem()"
-                        style="overflow-y: hidden; min-height: 48px;"></textarea>
+                        style="overflow-y: oculto; min-height: 48px;"></textarea>
                     <small id="cont-item-obs"
                         style="display: block; text-align: right; color: var(--text-muted); font-size: 0.75rem; margin-top: 4px;">0
                         / 255 caracteres</small>
@@ -89,7 +94,7 @@
                         / 3)</label>
                     <input type="file" id="item-foto" accept="image/*" multiple
                         onchange="processarFotosSelecionadas(this)" style="display: none;">
-                    <div id="preview-fotos-grid" class="preview-fotos-grid hidden"></div>
+                    <div id="preview-fotos-grid" class="preview-fotos-grid oculto"></div>
                 </div>
 
                 <button type="submit" id="btn-salvar-item" class="btn-submit">Disponibilizar para Coleta</button>
@@ -98,10 +103,10 @@
     </div>
 
     <!-- Confirmação para Excluir Cadastro -->
-    <div id="modal-excluir-conta" class="modal hidden">
+    <div id="modal-excluir-conta" class="modal oculto">
 
-        <div class="modal-content">
-            <span class="close-btn" onclick="fecharModalExcluirConta()">&times;</span>
+        <div class="modal-conteudo">
+            <span class="btn-fechar" onclick="fecharModalExcluirConta()">&times;</span>
             <h3 style="color: #e53935;">Excluir Cadastro</h3>
             <p>Esta ação apagará sua conta e todos os objetos cadastrados por você. <strong>Digite sua senha para
                     confirmar.</strong></p>

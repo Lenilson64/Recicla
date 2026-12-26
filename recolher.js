@@ -43,7 +43,7 @@ function atualizarResumo() {
 
     var bairrosEl = document.getElementById('resumo-bairros');
     if (minhasConcluidas.length === 0) {
-        bairrosEl.innerHTML = '<small>Nenhuma coleta finalizada ainda.</small>';
+        bairrosEl.innerHTML = '<small>Nenhuma coleta concluída ainda.</small>';
         return;
     }
 
@@ -138,14 +138,14 @@ function renderizarLista() {
         var fotoHtml = '';
         if (listaFotos.length > 0) {
             var imgs = listaFotos.map(function (src) {
-                return '<img src="' + src + '" alt="Foto do objeto" class="foto-galeria-item">';
+                return '<img src="' + src + '" alt="Foto do objeto" class="foto-galeria-item" onclick="abrirZoomFoto(this.src)">';
             }).join('');
             fotoHtml = '<div class="galeria-card-fotos qtd-' + listaFotos.length + '">' + imgs + '</div>';
         }
 
         var acoesHtml = '';
         if (item.status === 'disponivel') {
-            acoesHtml = '<button class="btn-aceitar" onclick="aceitarColeta(' + item.id + ')">Assumir Coleta</button>';
+            acoesHtml = '<button class="btn-aceitar" onclick="aceitarColeta(' + item.id + ')">Aceitar Coleta</button>';
         } else if (item.status === 'reservado') {
             acoesHtml =
                 '<div style="display: flex; flex-direction: column; gap: 8px;">' +
@@ -181,7 +181,7 @@ function renderizarLista() {
 }
 
 async function aceitarColeta(idItem) {
-    if (!confirm('Deseja assumir a coleta deste objeto?')) return;
+    if (!confirm('Deseja aceitar a coleta deste objeto?')) return;
 
     try {
         var res = await lerBancoGitHub();
@@ -201,7 +201,7 @@ async function aceitarColeta(idItem) {
         dados.descartes[index].dataAceite = new Date().toISOString();
         dados.descartes[index].canceladoPeloColetor = false;
 
-        await salvarBancoGitHub(dados, sha, 'Coleta assumida: item #' + idItem + ' por ' + usuario.nome);
+        await salvarBancoGitHub(dados, sha, 'Coleta aceita: item #' + idItem + ' por ' + usuario.nome);
         carregarItens();
     } catch (e) {
         console.error(e);
@@ -252,7 +252,7 @@ async function concluirColeta(idItem) {
         carregarItens();
     } catch (e) {
         console.error(e);
-        alert('Erro ao finalizar coleta.');
+        alert('Erro ao concluir coleta.');
     }
 }
 
@@ -273,10 +273,10 @@ async function dispensarItemCancelado(idItem) {
 }
 function abrirModalExcluirConta() {
     document.getElementById('form-excluir-conta').reset();
-    document.getElementById('modal-excluir-conta').classList.remove('hidden');
+    document.getElementById('modal-excluir-conta').classList.remove('oculto');
 }
 function fecharModalExcluirConta() {
-    document.getElementById('modal-excluir-conta').classList.add('hidden');
+    document.getElementById('modal-excluir-conta').classList.add('oculto');
     document.getElementById('form-excluir-conta').reset();
 }
 async function confirmarExclusaoConta(event) {

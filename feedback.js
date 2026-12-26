@@ -4,13 +4,13 @@
     if (!usuarioLogado) return;
 
     var containerHTML =
-        '<footer class="feedback-footer">' +
+        '<footer class="feedback-rodape">' +
         '<p>Este projeto está sendo útil? Ajude-nos a melhorar e mostre sua opinião.</p> <p>Deixe um comentário, crítica ou sugestão, clicando no botão abaixo.</p>' +
         '<button type="button" class="btn-feedback" onclick="abrirModalFeedback()">Escrever comentário</button>' +
         '</footer>' +
-        '<div id="modal-feedback" class="modal hidden">' +
-        '<div class="modal-content">' +
-        '<span class="close-btn" onclick="fecharModalFeedback()">&times;</span>' +
+        '<div id="modal-feedback" class="modal oculto">' +
+        '<div class="modal-conteudo">' +
+        '<span class="btn-fechar" onclick="fecharModalFeedback()">&times;</span>' +
         '<h3>Deixe seu Comentário</h3>' +
         '<p>Sua opinião ajuda a melhorar o Recicla+.</p>' +
         '<form id="form-feedback" onsubmit="salvarFeedback(event)">' +
@@ -33,11 +33,11 @@
 function abrirModalFeedback() {
     document.getElementById('form-feedback').reset();
     document.getElementById('fb-contador').innerText = '0 / 250 caracteres';
-    document.getElementById('modal-feedback').classList.remove('hidden');
+    document.getElementById('modal-feedback').classList.remove('oculto');
 }
 
 function fecharModalFeedback() {
-    document.getElementById('modal-feedback').classList.add('hidden');
+    document.getElementById('modal-feedback').classList.add('oculto');
 }
 
 function atualizarContadorFeedback(textarea) {

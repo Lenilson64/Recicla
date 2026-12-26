@@ -32,7 +32,7 @@ function abrirModalNovoItem() {
     document.getElementById('btn-salvar-item').innerText = 'Disponibilizar para Coleta';
     limparTodasFotos();
     atualizarContadoresItem();
-    modalItem.classList.remove('hidden');
+    modalItem.classList.remove('oculto');
 }
 
 function abrirModalEditarItem(idItem) {
@@ -57,11 +57,11 @@ function abrirModalEditarItem(idItem) {
     document.getElementById('modal-item-subtitulo').innerText = 'Altere as informações do objeto cadastrado.';
     document.getElementById('btn-salvar-item').innerText = 'Salvar Alterações';
     atualizarContadoresItem();
-    modalItem.classList.remove('hidden');
+    modalItem.classList.remove('oculto');
 }
 
 function fecharModalItem() {
-    modalItem.classList.add('hidden');
+    modalItem.classList.add('oculto');
     document.getElementById('form-item').reset();
     document.getElementById('item-id-edicao').value = '';
     limparTodasFotos();
@@ -113,7 +113,7 @@ function renderizarMeusItens() {
 
     if (itensFiltrados.length === 0) {
         var msgVazio = statusAtualDescarte === 'ativas'
-            ? 'Você não possui descartes ativos no momento. Clique em "+ Descartar" acima.'
+            ? 'Você não possui descartes ativos no momento. Clique em "+ Novo Descarte" acima.'
             : 'Nenhum descarte finalizado ainda.';
         listaEl.innerHTML = '<p class="vazio">' + msgVazio + '</p>';
         return;
@@ -291,11 +291,11 @@ async function removerItem(idItem) {
 
 function abrirModalExcluirConta() {
     document.getElementById('form-excluir-conta').reset();
-    document.getElementById('modal-excluir-conta').classList.remove('hidden');
+    document.getElementById('modal-excluir-conta').classList.remove('oculto');
 }
 
 function fecharModalExcluirConta() {
-    document.getElementById('modal-excluir-conta').classList.add('hidden');
+    document.getElementById('modal-excluir-conta').classList.add('oculto');
     document.getElementById('form-excluir-conta').reset();
 }
 
@@ -418,11 +418,11 @@ function renderizarPreviewFotos() {
 
     if (fotosAtuais.length === 0) {
         grid.innerHTML = '';
-        grid.classList.add('hidden');
+        grid.classList.add('oculto');
         return;
     }
 
-    grid.classList.remove('hidden');
+    grid.classList.remove('oculto');
     grid.innerHTML = '';
 
     fotosAtuais.forEach(function (src, index) {

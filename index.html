@@ -10,7 +10,7 @@
 
 <body>
 
-    <header class="navbar">
+    <header class="barra-nav">
         <div class="logo">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -35,11 +35,11 @@
                             d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z" />
                     </svg>
                 </div>
-                <div class="card-text">
+                <div class="card-texto">
                     <h3>Login</h3>
                     <p>Já possui conta? Entre com seu WhatsApp e senha.</p>
                 </div>
-                <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6.23 20.23L8 22l10-10L8 2 6.23 3.77 14.46 12z" />
                 </svg>
             </div>
@@ -51,11 +51,11 @@
                             d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                     </svg>
                 </div>
-                <div class="card-text">
+                <div class="card-texto">
                     <h3>Cadastro</h3>
                     <p>Crie sua conta como descartante ou coletor.</p>
                 </div>
-                <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6.23 20.23L8 22l10-10L8 2 6.23 3.77 14.46 12z" />
                 </svg>
             </div>
@@ -72,9 +72,9 @@
     </main>
 
     <!-- Login / Cadastro / Recuperação -->
-    <div id="modal" class="modal hidden">
-        <div class="modal-content">
-            <span class="close-btn" onclick="fecharModal()">&times;</span>
+    <div id="modal" class="modal oculto">
+        <div class="modal-conteudo">
+            <span class="btn-fechar" onclick="fecharModal()">&times;</span>
             <h3 id="modal-titulo">Criar Conta</h3>
             <p id="modal-subtitulo">Selecione o tipo de acesso para liberar o formulário.</p>
 
@@ -87,8 +87,8 @@
             </div>
 
             <!-- Formulário Principal (Login e Cadastro) -->
-            <form id="form-acesso" class="hidden" onsubmit="processarAcesso(event)">
-                <div id="box-nome" class="hidden">
+            <form id="form-acesso" class="oculto" onsubmit="processarAcesso(event)">
+                <div id="box-nome" class="oculto">
                     <input type="text" id="nome" maxlength="40" placeholder="Seu nome ou da cooperativa/empresa"
                         oninput="atualizarContadorNome()">
                     <small id="cont-nome"
@@ -104,7 +104,7 @@
                     oninput="this.value = this.value.replace(/[^A-Za-z0-9]/g, '')" required>
 
                 <!-- Campos de Pergunta Secreta -->
-                <div id="campos-seguranca" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+                <div id="campos-seguranca" class="oculto" style="display: flex; flex-direction: column; gap: 12px;">
                     <select id="pergunta-secreta" onchange="aoSelecionarPergunta(this.value)">
                         <option value="">Escolha uma pergunta secreta...</option>
                         <option value="Nome do seu primeiro animal de estimação?">Nome do seu primeiro animal de
@@ -114,9 +114,10 @@
                         <option value="Nome da sua primeira escola?">Nome da sua primeira escola?</option>
                     </select>
 
-                    <div id="box-resposta-secreta" class="hidden">
+                    <div id="box-resposta-secreta" class="oculto">
                         <input type="text" id="resposta-secreta" maxlength="40"
-                            placeholder="Resposta da pergunta secreta" oninput="atualizarContadorResposta()">
+                            placeholder="Resposta da pergunta secreta"
+                            oninput="this.value = this.value.toUpperCase(); atualizarContadorResposta()" required>
                         <small id="cont-resposta"
                             style="display: block; text-align: right; color: var(--text-muted); font-size: 0.75rem; margin-top: 4px;">0
                             / 40 caracteres</small>
@@ -125,16 +126,16 @@
                 <button type="submit" id="btn-submit" class="btn-submit">Continuar</button>
 
                 <!-- Botão Recuperar Senha -->
-                <button type="button" id="btn-abrir-recuperar" class="hidden" onclick="abrirRecuperacaoSenha()"
+                <button type="button" id="btn-abrir-recuperar" class="oculto" onclick="abrirRecuperacaoSenha()"
                     style="background: none; border: none; color: var(--secondary); font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 8px; text-decoration: underline;">
                     Esqueci minha senha
                 </button>
             </form>
 
             <!-- Formulário de Recuperação de Senha -->
-            <form id="form-recuperar" class="hidden" onsubmit="processarRecuperacao(event)">
-                <input type="tel" id="rec-whatsapp" placeholder="WhatsApp: (51) 99999-9999"
-                    maxlength="15" oninput="aplicarMascaraWhatsApp(this)" required>
+            <form id="form-recuperar" class="oculto" onsubmit="processarRecuperacao(event)">
+                <input type="tel" id="rec-whatsapp" placeholder="WhatsApp: (51) 99999-9999" maxlength="15"
+                    oninput="aplicarMascaraWhatsApp(this)" required>
 
                 <button type="button" id="btn-buscar-pergunta" class="btn-submit"
                     style="background-color: var(--secondary); margin-top: 0;" onclick="buscarPerguntaSecreta()">
@@ -142,14 +143,15 @@
                 </button>
 
                 <!-- Etapa 2 da Recuperação -->
-                <div id="etapa-resposta-recuperacao" class="hidden"
+                <div id="etapa-resposta-recuperacao" class="oculto"
                     style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
                     <div
                         style="background: var(--bg); padding: 12px; border-radius: 10px; border-left: 3px solid var(--secondary);">
                         <small style="color: var(--text-muted); display: block;">Pergunta cadastrada:</small>
                         <strong id="texto-pergunta-cadastrada" style="font-size: 0.95rem;">...</strong>
                     </div>
-                    <input type="text" id="rec-resposta" maxlength="40" placeholder="Digite sua resposta secreta">
+                    <input type="text" id="rec-resposta" maxlength="40" placeholder="Digite sua resposta secreta"
+                        oninput="this.value = this.value.toUpperCase()">
                     <input type="password" id="rec-nova-senha" maxlength="40"
                         placeholder="Nova senha (8 a 40 letras ou números)" minlength="8" pattern="[A-Za-z0-9]{8,40}"
                         oninput="this.value = this.value.replace(/[^A-Za-z0-9]/g, '')">

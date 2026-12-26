@@ -31,31 +31,31 @@ function redirecionarParaPainel(usuario) {
 function abrirModal(acao) {
     formAcesso.reset();
     formRecuperar.reset();
-    formRecuperar.classList.add('hidden');
-    modal.classList.remove('hidden');
+    formRecuperar.classList.add('oculto');
+    modal.classList.remove('oculto');
 
     if (acao === 'login') {
-        boxNome.classList.add('hidden');
+        boxNome.classList.add('oculto');
         nomeInput.required = false;
         modoAtual = 'login';
         titulo.innerText = 'Entrar na Conta';
         subtitulo.innerText = 'Acesse com seu WhatsApp e senha cadastrados.';
-        boxSelectTipo.classList.add('hidden');
-        formAcesso.classList.remove('hidden');
-        nomeInput.classList.add('hidden');
+        boxSelectTipo.classList.add('oculto');
+        formAcesso.classList.remove('oculto');
+        nomeInput.classList.add('oculto');
         nomeInput.required = false;
 
-        camposSeguranca.classList.add('hidden');
+        camposSeguranca.classList.add('oculto');
         camposSeguranca.style.display = 'none';
         perguntaInput.required = false;
         respostaInput.required = false;
 
-        btnAbrirRecuperar.classList.remove('hidden');
+        btnAbrirRecuperar.classList.remove('oculto');
     } else {
         titulo.innerText = 'Criar Conta';
-        boxSelectTipo.classList.remove('hidden');
+        boxSelectTipo.classList.remove('oculto');
         selectTipo.value = '';
-        btnAbrirRecuperar.classList.add('hidden');
+        btnAbrirRecuperar.classList.add('oculto');
         aoSelecionarTipo('');
     }
 }
@@ -65,16 +65,16 @@ function aoSelecionarTipo(tipo) {
 
     if (!tipo) {
         subtitulo.innerText = 'Selecione o tipo de acesso para liberar o formulário.';
-        formAcesso.classList.add('hidden');
+        formAcesso.classList.add('oculto');
         return;
     }
 
-    formAcesso.classList.remove('hidden');
-    boxNome.classList.remove('hidden');
+    formAcesso.classList.remove('oculto');
+    boxNome.classList.remove('oculto');
     nomeInput.required = true;
     atualizarContadorNome();
 
-    camposSeguranca.classList.remove('hidden');
+    camposSeguranca.classList.remove('oculto');
     camposSeguranca.style.display = 'flex';
     perguntaInput.required = true;
     aoSelecionarPergunta(perguntaInput.value);
@@ -88,7 +88,7 @@ function aoSelecionarTipo(tipo) {
 }
 
 function fecharModal() {
-    modal.classList.add('hidden');
+    modal.classList.add('oculto');
 }
 
 function aplicarMascaraWhatsApp(input) {
@@ -210,18 +210,18 @@ async function processarAcesso(event) {
 }
 
 function abrirRecuperacaoSenha() {
-    formAcesso.classList.add('hidden');
+    formAcesso.classList.add('oculto');
     formRecuperar.reset();
-    formRecuperar.classList.remove('hidden');
+    formRecuperar.classList.remove('oculto');
 
     var etapaResposta = document.getElementById('etapa-resposta-recuperacao');
-    etapaResposta.classList.add('hidden');
+    etapaResposta.classList.add('oculto');
     etapaResposta.style.display = 'none';
 
     document.getElementById('rec-resposta').required = false;
     document.getElementById('rec-nova-senha').required = false;
     document.getElementById('rec-whatsapp').readOnly = false;
-    document.getElementById('btn-buscar-pergunta').classList.remove('hidden');
+    document.getElementById('btn-buscar-pergunta').classList.remove('oculto');
 
     titulo.innerText = 'Recuperar Senha';
     subtitulo.innerText = 'Informe seu WhatsApp para exibir sua pergunta secreta.';
@@ -257,10 +257,10 @@ async function buscarPerguntaSecreta() {
 
         document.getElementById('texto-pergunta-cadastrada').innerText = usuario.perguntaSecreta;
         document.getElementById('rec-whatsapp').readOnly = true;
-        btnBuscar.classList.add('hidden');
+        btnBuscar.classList.add('oculto');
 
         var etapaResposta = document.getElementById('etapa-resposta-recuperacao');
-        etapaResposta.classList.remove('hidden');
+        etapaResposta.classList.remove('oculto');
         etapaResposta.style.display = 'flex';
 
         document.getElementById('rec-resposta').required = true;
@@ -377,10 +377,10 @@ function atualizarContadorResposta() {
 
 function aoSelecionarPergunta(pergunta) {
     if (pergunta) {
-        boxRespostaSecreta.classList.remove('hidden');
+        boxRespostaSecreta.classList.remove('oculto');
         respostaInput.required = true;
     } else {
-        boxRespostaSecreta.classList.add('hidden');
+        boxRespostaSecreta.classList.add('oculto');
         respostaInput.required = false;
         respostaInput.value = '';
         atualizarContadorResposta();
